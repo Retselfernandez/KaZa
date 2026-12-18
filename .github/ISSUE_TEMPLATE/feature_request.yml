@@ -1,0 +1,36 @@
+name: Nueva funcionalidad
+description: Propón una mejora o nueva capacidad para KaZa
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué necesidad resuelve?
+      placeholder: Como usuario del hogar quiero...
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      placeholder: Describe la funcionalidad y cómo encajaría en la app.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Resumen
+        - Cuentas / CSV
+        - Broker
+        - Gastos
+        - Simulador
+        - Ajustes / Tema / Acerca de
+        - Branding
+        - Otros
+  - type: textarea
+    id: extra
+    attributes:
+      label: Contexto extra o referencias

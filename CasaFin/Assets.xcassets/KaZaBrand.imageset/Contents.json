@@ -1,0 +1,18 @@
+{
+  "images" : [
+    {
+      "filename" : "kaza-brand-light.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "kaza-brand-dark.png",
+      "idiom" : "universal",
+      "scale" : "1x",
+      "appearances" : [
+        { "appearance" : "luminosity", "value" : "dark" }
+      ]
+    }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}
