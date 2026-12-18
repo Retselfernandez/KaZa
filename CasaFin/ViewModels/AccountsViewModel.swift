@@ -14,6 +14,7 @@ final class AccountsViewModel {
     var importDrafts: [CSVTransactionDraft] = []
     var adjustImportedBalance = true
     var importError: String?
+    var importLoading = false
     var selectedImportAccountID: UUID?
     var showExporter = false
     var exportDocument: CSVDocument?
@@ -50,16 +51,14 @@ final class AccountsViewModel {
 
     // MARK: - Import
 
-    func loadImportFile(url: URL, accounts: [Account], existingTransactions: [BankTransaction]) {
-        let didStart = url.startAccessingSecurityScopedResource()
-        defer { if didStart { url.stopAccessingSecurityScopedResource() } }
+    func loadImportFile(url: URL, accounts: [Account], existingTransactions: [BankTransaction]) async {
+        importLoading = true
+        defer { importLoading = false }
         do {
-            let data = try Data(contentsOf: url)
-            guard let text = CSVService.decodeText(data) else { throw CSVError.unreadable }
             let existingKeys = Set(existingTransactions.map { tx in
                 CSVService.transactionKey(date: tx.date, concept: tx.concept, amount: tx.amount, note: tx.note, isFixed: tx.isFixed)
             })
-            let drafts = try CSVService.parseTransactions(text: text, existingKeys: existingKeys)
+            let drafts = try await StatementImportService.drafts(from: url, existingKeys: existingKeys)
             importFileName = url.lastPathComponent
             importDrafts = drafts
             adjustImportedBalance = true
@@ -137,6 +136,7 @@ final class BankAccountDetailViewModel {
     var importDrafts: [CSVTransactionDraft] = []
     var adjustImportedBalance = true
     var importError: String?
+    var importLoading = false
     var exportDocument: CSVDocument?
     var exportFilename = "movimientos.csv"
     var showExporter = false
@@ -188,16 +188,14 @@ final class BankAccountDetailViewModel {
             .sorted { $0.amount > $1.amount }
     }
 
-    func loadImportFile(url: URL, accountID: UUID, existingTransactions: [BankTransaction]) {
-        let didStart = url.startAccessingSecurityScopedResource()
-        defer { if didStart { url.stopAccessingSecurityScopedResource() } }
+    func loadImportFile(url: URL, accountID: UUID, existingTransactions: [BankTransaction]) async {
+        importLoading = true
+        defer { importLoading = false }
         do {
-            let data = try Data(contentsOf: url)
-            guard let text = CSVService.decodeText(data) else { throw CSVError.unreadable }
             let existingKeys = Set(existingTransactions.filter { $0.accountID == accountID }.map { tx in
                 CSVService.transactionKey(date: tx.date, concept: tx.concept, amount: tx.amount, note: tx.note, isFixed: tx.isFixed)
             })
-            let drafts = try CSVService.parseTransactions(text: text, existingKeys: existingKeys)
+            let drafts = try await StatementImportService.drafts(from: url, existingKeys: existingKeys)
             importFileName = url.lastPathComponent
             importDrafts = drafts
             adjustImportedBalance = true

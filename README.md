@@ -13,7 +13,7 @@ App nativa de **finanzas personales y familiares compartidas** para iOS, escrita
 ![Swift 5](https://img.shields.io/badge/Swift-5-F05138?style=for-the-badge&logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-declarative-06B6D4?style=for-the-badge)
 ![SwiftData](https://img.shields.io/badge/SwiftData-local--first-10B981?style=for-the-badge)
-![Tests](https://img.shields.io/badge/tests-14%20unit%20%2B%204%20UI-F59E0B?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-18%20unit%20%2B%204%20UI-F59E0B?style=for-the-badge)
 
 <p>
   <a href="#-qué-es-kaza">Qué es</a> ·
@@ -48,7 +48,7 @@ App nativa de **finanzas personales y familiares compartidas** para iOS, escrita
 | **Privacidad** | Sin credenciales bancarias, sin tracking, sin analítica; `PrivacyInfo.xcprivacy` incluido |
 | **Idioma** | Interfaz 100 % en español |
 | **Apariencia** | Modo claro, oscuro y **Sistema** (sigue al iPhone) |
-| **Estado** | **MVP público**: onboarding + demo, saldos coherentes, backup/restore, 14 tests unitarios + 4 UI |
+| **Estado** | **MVP público**: onboarding + demo, saldos coherentes, backup/restore, 18 tests unitarios + 4 UI |
 
 ---
 
@@ -107,9 +107,11 @@ El branding interno usa el lockup horizontal de KaZa y cambia automáticamente e
 - Filtro por país: **Todos · 🇪🇸 ES · 🇨🇱 CL · 🇻🇪 VE · 🇺🇸 US**.
 - **CRUD completo** de cuentas y borrado en cascada de movimientos/posiciones/órdenes/histórico.
 - **Coherencia de saldo**: crear, editar, eliminar o importar movimientos actualiza el saldo de la cuenta mediante `LedgerService`. Al importar CSV puedes elegir si actualizar el saldo con el neto importado.
-- **Importar/Exportar CSV** con `fileImporter`/`fileExporter`:
-  - Delimitadores `,` `;` (también tabulador/`|`), comillas, importes localizados y varios formatos de fecha.
-  - Vista previa con selección, totales, cuenta destino, **detección de duplicados** y toggle de actualización de saldo.
+- **Importar extractos CSV / PDF / XLSX** con `fileImporter`/`fileExporter`:
+  - **CSV/TSV/TXT**: delimitadores `,` `;` (también tabulador/`|`), comillas, importes localizados y varios formatos de fecha.
+  - **PDF**: extracción de texto con PDFKit y OCR de respaldo con Vision para PDFs escaneados; detecta fecha, concepto e importe (incluye heurística importe + saldo).
+  - **Excel `.xlsx`**: lector ZIP + deflate con `zlib` nativo y parser XML de hojas/celdas, con fechas seriales de Excel.
+  - Vista previa con selección, totales, cuenta destino, **detección de duplicados**, toggle de actualización de saldo y **toque en el importe para invertir su signo**.
 - **Detalle bancario/crédito**: selector de mes, ingresos/gastos/flujo neto nativo + EUR, desglose por categoría y lista de movimientos editable.
 - **Broker** con sub-pestañas:
   - **Posiciones**: editar precio actual, añadir/eliminar ticker; saldo recalculado como `Σ(acciones × precio) + efectivo` y snapshot del mes actualizado.
@@ -282,7 +284,7 @@ xcodebuild -project CasaFin.xcodeproj -scheme CasaFin \
 
 | Suite | Cobertura |
 |---|---|
-| `CasaFinTests` (14) | Demo ficticia, onboarding/borrado, reparto 1–2 miembros, conversión, **saldo ↔ movimientos** (alta/edición/borrado), importación con/sin ajuste de saldo, recálculo de broker, FX, CSV `,`/`;` + duplicados + round-trip, **backup/restore completo**, proyección 12 meses |
+| `CasaFinTests` (18) | Demo ficticia, onboarding/borrado, reparto 1–2 miembros, conversión, **saldo ↔ movimientos**, importación con/sin ajuste de saldo, recálculo de broker, FX, CSV `,`/`;` + duplicados + round-trip, **XLSX real con fechas seriales**, **PDF digital + parser de importe/saldo**, **backup/restore completo**, proyección 12 meses |
 | `CasaFinUITests` (4) | Drill-down banco + broker (cambio precio 460→515 ⇒ 4.355 USD), Ajustes tema Sistema/Claro/Oscuro + Acerca de con Retsel, **onboarding crear hogar**, **onboarding cargar demo** |
 
 ---
@@ -302,7 +304,10 @@ KaZa/
 │   │   ├── FinanceEngine.swift     ← motor financiero
 │   │   ├── LedgerService.swift     ← movimientos ↔ saldo
 │   │   ├── FXRateService.swift     ← tasas en vivo + fallback
-│   │   ├── CSVService.swift        ← import/export CSV
+│   │   ├── CSVService.swift        ← parser CSV/tabla y exportación
+│   │   ├── XLSXReader.swift        ← ZIP + zlib + XML nativo para .xlsx
+│   │   ├── PDFStatementParser.swift← PDFKit + Vision OCR + heurística de líneas
+│   │   ├── StatementImportService.swift ← enrutador CSV/PDF/XLSX
 │   │   ├── BackupService.swift     ← backup/restore JSON
 │   │   └── AppDataService.swift    ← onboarding, demo, borrado
 │   ├── ViewModels/                 ← 7 ViewModels @Observable
@@ -313,7 +318,7 @@ KaZa/
 │   │   ├── SettingsView.swift, AboutView.swift, Components.swift, Theme.swift
 │   │   └── ...
 │   └── Assets.xcassets/            ← AppIcon, KaZaBrand, KaZaAppIcon, AccentColor
-├── CasaFinTests/                   ← 14 tests unitarios
+├── CasaFinTests/                   ← 18 tests unitarios
 ├── CasaFinUITests/                 ← 4 tests UI
 ├── brand/                          ← icono, lockups claro/oscuro, preview, AppIcon
 ├── docs/
@@ -361,8 +366,9 @@ Archivos listos para producción en [`brand/`](brand/README.md).
 - [x] **PrivacyInfo.xcprivacy**, `ITSAppUsesNonExemptEncryption=NO`, política de privacidad y soporte
 - [x] Acerca de, créditos y tema Sistema / Claro / Oscuro
 - [x] Branding KaZa integrado (icono y lockups)
-- [x] 14 tests unitarios + 4 tests UI
-- [ ] Importación PDF/XLSX y perfiles automáticos por banco
+- [x] 18 tests unitarios + 4 tests UI
+- [x] **Importación CSV, PDF (con OCR de respaldo) y Excel `.xlsx`**
+- [ ] Perfiles específicos por banco para PDF/XLSX
 - [ ] Sync opcional con CloudKit / `CKShare`
 - [ ] Widgets y notificaciones de presupuesto
 - [ ] Localización inglés

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04A478B422A1F8AFD15EEB14 /* PDFStatementParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94010F60DC252EC7060AA6A7 /* PDFStatementParser.swift */; };
+		06CA7E00A79C5A6D66211145 /* StatementImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FA4B3069635245358D6DC2E /* StatementImportService.swift */; };
 		084DB9D03B3DDF3222D897A0 /* CSVImportPreviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F657216B6527BD2B2408D116 /* CSVImportPreviewSheet.swift */; };
 		0ECBB62A591BC9AB1F4C53EE /* ExpensesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD789751AEA09837B4D3027A /* ExpensesViewModel.swift */; };
 		169CCA95B6390B01DFF509D0 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42424B4CFD1C1D739E93CBC6 /* SettingsView.swift */; };
@@ -24,9 +26,11 @@
 		6A41B13ED294949C9EC0124E /* FXRateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C685C15881D34CEFFC8431 /* FXRateService.swift */; };
 		7B7928B3B7EFD5BDA409EB7F /* AccountsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 291EF2EE716E18C05064322C /* AccountsViewModel.swift */; };
 		7D99811BA29A39F01DADDD9E /* SimulatorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B3D23A5FFD32628D63C3203 /* SimulatorViewModel.swift */; };
+		81465A23A5A8079BA97051A7 /* XLSXReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF7B9DC0D423DD1F546EEBB /* XLSXReader.swift */; };
 		81E48B2E6CE006C16F53208A /* AccountsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18DB2E1AA40C96AC00FC7D5 /* AccountsView.swift */; };
 		85410B0ABC4B29947CA550EF /* BrokerPortfolioViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 142119BB5C2CC660F6F61F83 /* BrokerPortfolioViewModel.swift */; };
 		8F6E1B80EDF06F67B4972908 /* CasaFinTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9077424A5DA3DF717F87FD06 /* CasaFinTests.swift */; };
+		920469B68ACB6945B74CCE24 /* statement.xlsx in Resources */ = {isa = PBXBuildFile; fileRef = B1E20E953E0F9391475B49A1 /* statement.xlsx */; };
 		9338BE63FB664531E59C9B5B /* BankTransactionEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6CCEEE0FD58130FC37AA947 /* BankTransactionEditorView.swift */; };
 		94C436221066DC356AEB5E6F /* BrokerPortfolioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88ADDF7A4A620828BDFEEECD /* BrokerPortfolioView.swift */; };
 		B3817696891DFF18C5602B01 /* CSVService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6D3A8091DC5961643BA45F /* CSVService.swift */; };
@@ -68,6 +72,8 @@
 		291EF2EE716E18C05064322C /* AccountsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountsViewModel.swift; sourceTree = "<group>"; };
 		2A6ADA6DAC2D6860981B75B5 /* CasaFin.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CasaFin.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A6D3A8091DC5961643BA45F /* CSVService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVService.swift; sourceTree = "<group>"; };
+		2AF7B9DC0D423DD1F546EEBB /* XLSXReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XLSXReader.swift; sourceTree = "<group>"; };
+		2FA4B3069635245358D6DC2E /* StatementImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatementImportService.swift; sourceTree = "<group>"; };
 		35EA9E84846063AEAA8508AB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3B3D23A5FFD32628D63C3203 /* SimulatorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorViewModel.swift; sourceTree = "<group>"; };
 		42424B4CFD1C1D739E93CBC6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -77,9 +83,11 @@
 		86C685C15881D34CEFFC8431 /* FXRateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FXRateService.swift; sourceTree = "<group>"; };
 		88ADDF7A4A620828BDFEEECD /* BrokerPortfolioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrokerPortfolioView.swift; sourceTree = "<group>"; };
 		9077424A5DA3DF717F87FD06 /* CasaFinTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasaFinTests.swift; sourceTree = "<group>"; };
+		94010F60DC252EC7060AA6A7 /* PDFStatementParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFStatementParser.swift; sourceTree = "<group>"; };
 		A45772836CCCB2B5FFC313E7 /* SimulatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorView.swift; sourceTree = "<group>"; };
 		A511F86DD17F4F0C6601DA8F /* CasaFinUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CasaFinUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B18DB2E1AA40C96AC00FC7D5 /* AccountsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountsView.swift; sourceTree = "<group>"; };
+		B1E20E953E0F9391475B49A1 /* statement.xlsx */ = {isa = PBXFileReference; path = statement.xlsx; sourceTree = "<group>"; };
 		B21650D865DAFCAFCDA14F64 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
 		B439285D569330AE3C4040DA /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		BCA285CB81543153DBD59A7C /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
@@ -124,6 +132,14 @@
 			path = ViewModels;
 			sourceTree = "<group>";
 		};
+		3C86AB3866FE920C7148FC90 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				B1E20E953E0F9391475B49A1 /* statement.xlsx */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
 		44580CF43A767B4C17487FCC /* CasaFinUITests */ = {
 			isa = PBXGroup;
 			children = (
@@ -136,6 +152,7 @@
 			isa = PBXGroup;
 			children = (
 				9077424A5DA3DF717F87FD06 /* CasaFinTests.swift */,
+				3C86AB3866FE920C7148FC90 /* Fixtures */,
 			);
 			path = CasaFinTests;
 			sourceTree = "<group>";
@@ -149,6 +166,9 @@
 				E96ADCCCD4CF797B2CDE4BAC /* FinanceEngine.swift */,
 				86C685C15881D34CEFFC8431 /* FXRateService.swift */,
 				180CE244827A9146EAB4DD31 /* LedgerService.swift */,
+				94010F60DC252EC7060AA6A7 /* PDFStatementParser.swift */,
+				2FA4B3069635245358D6DC2E /* StatementImportService.swift */,
+				2AF7B9DC0D423DD1F546EEBB /* XLSXReader.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -246,6 +266,7 @@
 			buildConfigurationList = 25C36F1F21F180A0173BFF17 /* Build configuration list for PBXNativeTarget "CasaFinTests" */;
 			buildPhases = (
 				AEC438C1433FCD27643DDCE7 /* Sources */,
+				0FE6909AD5C428B175E5CCC7 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -305,6 +326,14 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		0FE6909AD5C428B175E5CCC7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				920469B68ACB6945B74CCE24 /* statement.xlsx in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		1B9918215E4CB76814E174AF /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -359,12 +388,15 @@
 				47BF312A4AEC275F493F6627 /* LedgerService.swift in Sources */,
 				B80706274B98A70ACF5FD791 /* Models.swift in Sources */,
 				4676FD60B0E3E800283EBFE2 /* OnboardingView.swift in Sources */,
+				04A478B422A1F8AFD15EEB14 /* PDFStatementParser.swift in Sources */,
 				65C29CA344E445EDD8796B4B /* RootTabView.swift in Sources */,
 				169CCA95B6390B01DFF509D0 /* SettingsView.swift in Sources */,
 				61837F64D22B53AB48FF1339 /* SettingsViewModel.swift in Sources */,
 				3CA41A5F4B8A568A6D4839EA /* SimulatorView.swift in Sources */,
 				7D99811BA29A39F01DADDD9E /* SimulatorViewModel.swift in Sources */,
+				06CA7E00A79C5A6D66211145 /* StatementImportService.swift in Sources */,
 				F12F211F9966747D14EDF189 /* Theme.swift in Sources */,
+				81465A23A5A8079BA97051A7 /* XLSXReader.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

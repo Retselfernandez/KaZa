@@ -43,15 +43,18 @@ Recorrido funcional detallado por cada flujo de la app.
 - Al **eliminar** un movimiento: `saldo −= importe`.
 - Todo lo anterior se gestiona en `LedgerService`.
 
-### Importar / Exportar CSV
-- Menú `⋯`: Importar movimientos CSV, Exportar cuentas CSV, Exportar movimientos CSV.
+### Importar extractos (CSV / PDF / XLSX) y exportar CSV
+- Menú `⋯`: Importar movimientos (CSV, PDF, XLSX), Exportar cuentas CSV, Exportar movimientos CSV.
+- **CSV/TSV/TXT**: parser propio con `; , tab |`, comillas e importes localizados.
+- **PDF**: PDFKit extrae texto; si la página es imagen se aplica OCR con Vision. Heurística de líneas con fecha + concepto + importe (y saldo final si existe).
+- **XLSX**: lector ZIP + deflate (`zlib`) y XML de hojas/celdas; soporta cadenas compartidas, inline strings y fechas seriales de Excel.
 - `CSVImportPreviewSheet` muestra:
   - Cuenta destino (si se importa desde la lista global).
   - Archivo, totales de gastos/ingresos y número seleccionado.
   - Aviso de duplicados detectados (desmarcados automáticamente).
   - Toggle **Actualizar saldo de la cuenta**: suma el neto importado al saldo actual; desactívalo si el saldo ya incluye esos movimientos.
-  - Lista de borradores con checkbox y categoría detectada.
-- Soporta delimitadores `;`, `,`, tabulador y `|`; comillas; importes `1.234,56`, `-45,90`, `(12,50)`; fechas `dd/MM/yyyy`, `yyyy-MM-dd`, ISO 8601, etc.
+  - Lista de borradores con checkbox, categoría detectada y **botón en el importe para invertir el signo** (gasto ↔ ingreso).
+- Soporta delimitadores `;`, `,`, tabulador y `|`; comillas; importes `1.234,56`, `-45,90`, `(12,50)`; fechas `dd/MM/yyyy`, `yyyy-MM-dd`, ISO 8601 y seriales de Excel.
 
 ### Detalle de cuenta bancaria / crédito
 - Selector de mes con menú.

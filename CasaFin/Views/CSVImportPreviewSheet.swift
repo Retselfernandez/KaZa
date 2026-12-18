@@ -79,6 +79,9 @@ struct CSVImportPreviewSheet: View {
                         }
                     }
                     .tint(Color.accentGreen)
+                    Text("Toca el importe de una fila para invertir su signo (gasto ↔ ingreso).")
+                        .font(.caption2)
+                        .foregroundStyle(Color.muted)
                 }
                 .padding(16)
                 .background(Color.appBackground)
@@ -117,11 +120,23 @@ struct CSVImportPreviewSheet: View {
                                     .lineLimit(1)
                                 }
                                 Spacer(minLength: 4)
-                                Text(draft.amount.signedMoney())
-                                    .font(.subheadline.weight(.bold))
-                                    .foregroundStyle(draft.amount >= 0 ? Color.accentGreen : Color.ink)
-                                    .monospacedDigit()
-                                    .lineLimit(1)
+                                Button {
+                                    guard !draft.isDuplicate else { return }
+                                    $draft.wrappedValue.amount = -$draft.wrappedValue.amount
+                                } label: {
+                                    Text(draft.amount.signedMoney())
+                                        .font(.subheadline.weight(.bold))
+                                        .foregroundStyle(draft.amount >= 0 ? Color.accentGreen : Color.ink)
+                                        .monospacedDigit()
+                                        .lineLimit(1)
+                                        .padding(.vertical, 6)
+                                        .padding(.horizontal, 4)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(draft.isDuplicate)
+                                .accessibilityLabel("Importe \(draft.amount.signedMoney())")
+                                .accessibilityHint("Toca para invertir el signo del importe")
                             }
                             .listRowBackground(Color.appCard)
                         }
@@ -132,7 +147,7 @@ struct CSVImportPreviewSheet: View {
                 }
             }
             .background(Color.appBackground.ignoresSafeArea())
-            .navigationTitle("Vista previa CSV")
+            .navigationTitle("Vista previa del extracto")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

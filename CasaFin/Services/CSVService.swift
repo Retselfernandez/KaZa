@@ -159,6 +159,12 @@ enum CSVService {
 
         let delimiter = detectDelimiter(in: normalized)
         let rows = parseRows(normalized, delimiter: delimiter)
+        return try parseTransactions(rows: rows, existingKeys: existingKeys)
+    }
+
+    /// Parser común para filas ya extraídas (CSV, XLSX, etc.).
+    static func parseTransactions(rows rawRows: [[String]], existingKeys: Set<String> = []) throws -> [CSVTransactionDraft] {
+        var rows = rawRows
             .map { $0.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) } }
             .filter { $0.contains { !$0.isEmpty } }
         guard !rows.isEmpty else { throw CSVError.empty }
@@ -190,7 +196,7 @@ enum CSVService {
             let dateString = row[dateIdx]
             let concept = row[conceptIdx]
             let amountString = row[amountIdx]
-            guard let date = parseDate(dateString),
+            guard let date = parseDateOrSerial(dateString),
                   !concept.isEmpty,
                   let amount = parseAmount(amountString),
                   amount != 0 else { continue }
@@ -219,6 +225,15 @@ enum CSVService {
 
         guard !drafts.isEmpty else { throw CSVError.noTransactions }
         return drafts
+    }
+
+    /// Acepta fechas de texto y números de serie de Excel (días desde 1899-12-30).
+    static func parseDateOrSerial(_ raw: String) -> Date? {
+        if let date = parseDate(raw) { return date }
+        let value = raw.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: ",", with: ".")
+        guard let serial = Double(value), serial >= 20000, serial <= 80000 else { return nil }
+        let timestamp = (serial - 25569.0) * 86400.0
+        return Date(timeIntervalSince1970: timestamp)
     }
 
     private static func detectHeaderIndex(in rows: [[String]]) -> Int? {

@@ -72,6 +72,13 @@ Los modelos usan UUID propios, valores por defecto y relaciones por `accountID` 
 - Deduplicación por `transactionKey`.
 - `CSVDocument: FileDocument` para exportar.
 
+### `StatementImportService` + `XLSXReader` + `PDFStatementParser`
+- `StatementImportService.drafts(from:existingKeys:)` enruta por extensión/contenido:
+  - CSV/TSV/TXT → `CSVService.parseTransactions(text:)`.
+  - XLSX → `XLSXReader.rows(from:)` (ZIP EOCD/central directory + inflate con `zlib` + `XMLParser` de sharedStrings y worksheets) → `CSVService.parseTransactions(rows:)`.
+  - PDF → `PDFStatementParser.drafts(data:)`: PDFKit para texto, Vision OCR si la página no tiene texto; regex de fecha/importe y heurística importe+saldo; categoría automática.
+- La vista previa permite invertir el signo del importe tocándolo.
+
 ### `BackupService`
 - `BackupPayload` JSON versionado (`schemaVersion = 1`) con DTOs de todos los modelos.
 - `makeBackup(context:)` → `BackupDocument` + nombre `KaZa-backup-YYYY-MM-dd.json`.
@@ -110,12 +117,12 @@ Onboarding, demo ficticia, tasas por defecto y borrado total. Sin datos personal
 
 ## 8. Pruebas y verificación
 
-- 14 tests unitarios (`CasaFinTests`) y 4 tests UI (`CasaFinUITests`).
+- 18 tests unitarios (`CasaFinTests`) y 4 tests UI (`CasaFinUITests`).
 - Verificación visual en simulador modo claro/oscuro; compilación firmada para dispositivo y auditoría de privacidad.
 
 ## 9. Limitaciones conocidas / siguientes fases
 
-- Importación PDF/XLSX y perfiles automáticos por banco (hoy CSV/TSV).
+- Perfiles específicos por banco para PDF/XLSX (la importación genérica CSV/PDF/XLSX ya está disponible).
 - Sincronización CloudKit/`CKShare`.
 - Bloqueo biométrico opcional.
 - Localización inglesa.

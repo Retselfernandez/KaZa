@@ -10,15 +10,15 @@
 Solo en tu iPhone (SwiftData local). No hay servidor ni cuenta de usuario. Si borras la app o los datos desde Ajustes, se eliminan del dispositivo. Exporta una copia de seguridad periódicamente desde **Ajustes › Datos y copia de seguridad**.
 
 ### ¿KaZa se conecta a mi banco?
-No. KaZa no pide credenciales bancarias ni se conecta a bancos. Puedes importar movimientos desde un archivo **CSV/TSV** exportado por tu banco o crearlos manualmente.
+No. KaZa no pide credenciales bancarias ni se conecta a bancos. Puedes importar movimientos desde un archivo **CSV/TSV, PDF o Excel (.xlsx)** exportado por tu banco o crearlos manualmente.
 
-### ¿Cómo importo un extracto CSV?
+### ¿Cómo importo un extracto (CSV, PDF o XLSX)?
 1. Abre **Cuentas** y pulsa `⋯` → **Importar movimientos (CSV)**, o entra en una cuenta bancaria y pulsa el icono de importar.
 2. Elige el archivo.
-3. Revisa la vista previa: filas seleccionadas, duplicados detectados, cuenta destino y si quieres actualizar el saldo de la cuenta.
+3. Revisa la vista previa: filas seleccionadas, duplicados detectados, cuenta destino y si quieres actualizar el saldo de la cuenta. Si un importe tiene el signo equivocado, toca el importe para invertirlo.
 4. Confirma la importación.
 
-Formatos admitidos: delimitador `;`, `,`, tabulador o `|`; importes con coma o punto decimal; fechas `dd/MM/yyyy`, `yyyy-MM-dd`, entre otras.
+Formatos admitidos: CSV/TSV (`;`, `,`, tabulador o `|`), PDF digital o escaneado (OCR), y Excel `.xlsx`; importes con coma o punto decimal; fechas `dd/MM/yyyy`, `yyyy-MM-dd` y seriales de Excel.
 
 ### ¿Cómo se calcula el reparto de gastos?
 Es proporcional a los ingresos configurados en **Ajustes › Sueldos base**:

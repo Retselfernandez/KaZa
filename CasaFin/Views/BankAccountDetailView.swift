@@ -60,6 +60,11 @@ struct BankAccountDetailView: View {
             .padding(.bottom, 28)
         }
         .background(Color.appBackground.ignoresSafeArea())
+        .overlay {
+            if viewModel.importLoading {
+                ImportLoadingOverlay()
+            }
+        }
         .navigationTitle(account.name)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -70,7 +75,7 @@ struct BankAccountDetailView: View {
                 Button {
                     showFileImporter = true
                 } label: {
-                    Label("Importar CSV", systemImage: "square.and.arrow.down")
+                    Label("Importar extracto (CSV, PDF, XLSX)", systemImage: "square.and.arrow.down")
                 }
                 Button {
                     viewModel.prepareExport(account: account, transactions: transactions)
@@ -111,13 +116,15 @@ struct BankAccountDetailView: View {
         }
         .fileImporter(
             isPresented: $showFileImporter,
-            allowedContentTypes: [.commaSeparatedText, .plainText, .tabSeparatedText],
+            allowedContentTypes: StatementImportService.allowedContentTypes,
             allowsMultipleSelection: false
         ) { result in
             switch result {
             case .success(let urls):
                 if let url = urls.first {
-                    viewModel.loadImportFile(url: url, accountID: account.id, existingTransactions: transactions)
+                    Task {
+                        await viewModel.loadImportFile(url: url, accountID: account.id, existingTransactions: transactions)
+                    }
                 }
             case .failure(let error):
                 viewModel.alertMessage = error.localizedDescription

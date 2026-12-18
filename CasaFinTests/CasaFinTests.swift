@@ -1,5 +1,6 @@
 import XCTest
 import SwiftData
+import UIKit
 @testable import CasaFin
 
 @MainActor
@@ -315,6 +316,87 @@ final class CasaFinTests: XCTestCase {
         XCTAssertNotNil(CSVService.parseDate("04/12/2026"))
         XCTAssertNotNil(CSVService.parseDate("2026-12-04"))
         XCTAssertNil(CSVService.parseDate("no es fecha"))
+    }
+
+    // MARK: - XLSX / PDF import
+
+    func testXLSXReaderAndStatementDraftsFromFixture() throws {
+        let bundle = Bundle(for: CasaFinTests.self)
+        let url = try XCTUnwrap(bundle.url(forResource: "statement", withExtension: "xlsx"), "Fixture statement.xlsx no encontrada en el bundle de tests")
+        let data = try Data(contentsOf: url)
+        let rows = try XLSXReader.rows(from: data)
+        XCTAssertEqual(rows.count, 3)
+        XCTAssertEqual(rows[0], ["Fecha", "Concepto", "Importe"])
+        XCTAssertEqual(rows[1][1], "Supermercado")
+        XCTAssertEqual(rows[2][1], "Nómina diciembre")
+
+        let drafts = try CSVService.parseTransactions(rows: rows)
+        XCTAssertEqual(drafts.count, 2)
+        XCTAssertEqual(drafts[0].amount, -45.90, accuracy: 0.001)
+        XCTAssertEqual(drafts[0].category, "Alimentación")
+        let components = Calendar.current.dateComponents([.year, .month, .day], from: drafts[0].date)
+        XCTAssertEqual(components.year, 2026)
+        XCTAssertEqual(components.month, 12)
+        XCTAssertEqual(components.day, 4)
+        XCTAssertEqual(drafts[1].amount, 2400, accuracy: 0.001)
+        XCTAssertEqual(drafts[1].category, "Ingresos")
+    }
+
+    func testPDFStatementParserFromGeneratedPDF() throws {
+        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 600, height: 300))
+        let data = renderer.pdfData { context in
+            context.beginPage()
+            let text = """
+            Extracto de ejemplo
+            04/12/2026 Supermercado Mercadona -45,90
+            05/12/2026 Nómina diciembre 2.400,00
+            """ as NSString
+            text.draw(at: CGPoint(x: 30, y: 30), withAttributes: [.font: UIFont.systemFont(ofSize: 14)])
+        }
+        let drafts = try PDFStatementParser.drafts(data: data, existingKeys: [])
+        XCTAssertEqual(drafts.count, 2)
+        XCTAssertEqual(drafts[0].amount, -45.90, accuracy: 0.001)
+        XCTAssertEqual(drafts[0].category, "Alimentación")
+        XCTAssertEqual(drafts[1].amount, 2400, accuracy: 0.001)
+        XCTAssertEqual(drafts[1].category, "Ingresos")
+    }
+
+    func testPDFLineParserHandlesAmountAndBalance() {
+        let text = """
+        04/12/2026 COMPRA TARJETA 45,90 1.234,56
+        06/12/2026 TRANSFERENCIA RECIBIDA 1.500,00 2.734,56
+        """
+        let drafts = PDFStatementParser.parse(text: text)
+        XCTAssertEqual(drafts.count, 2)
+        XCTAssertEqual(drafts[0].amount, -45.90, accuracy: 0.001)
+        XCTAssertEqual(drafts[1].amount, 1500, accuracy: 0.001)
+        // Mismo archivo dos veces: deduplicación
+        let keys = Set([CSVService.transactionKey(date: drafts[0].date, concept: drafts[0].concept, amount: drafts[0].amount)])
+        let again = PDFStatementParser.parse(text: text, existingKeys: keys)
+        XCTAssertTrue(again[0].isDuplicate)
+        XCTAssertFalse(again[0].selected)
+    }
+
+    func testStatementImportServiceRoutesXLSXAndPDF() async throws {
+        let bundle = Bundle(for: CasaFinTests.self)
+        let xlsxURL = try XCTUnwrap(bundle.url(forResource: "statement", withExtension: "xlsx"))
+        let xlsxDrafts = try await StatementImportService.drafts(from: xlsxURL, existingKeys: [])
+        XCTAssertEqual(xlsxDrafts.count, 2)
+        XCTAssertEqual(xlsxDrafts[0].amount, -45.90, accuracy: 0.001)
+
+        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 600, height: 300))
+        let pdfData = renderer.pdfData { context in
+            context.beginPage()
+            let text = "Extracto\n04/12/2026 Supermercado -45,90\n05/12/2026 Nómina 2.400,00" as NSString
+            text.draw(at: CGPoint(x: 30, y: 30), withAttributes: [.font: UIFont.systemFont(ofSize: 14)])
+        }
+        let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent("kaza-import-\(UUID().uuidString).pdf")
+        try pdfData.write(to: tempURL)
+        defer { try? FileManager.default.removeItem(at: tempURL) }
+        let pdfDrafts = try await StatementImportService.drafts(from: tempURL, existingKeys: [])
+        XCTAssertEqual(pdfDrafts.count, 2)
+        XCTAssertEqual(pdfDrafts[0].amount, -45.90, accuracy: 0.001)
+        XCTAssertEqual(pdfDrafts[1].amount, 2400, accuracy: 0.001)
     }
 
     // MARK: - Backup

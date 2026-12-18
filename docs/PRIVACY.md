@@ -35,7 +35,7 @@ No se envían movimientos, saldos, nombres, correos ni identificadores a ese ser
 
 ## 4. Copias de seguridad y exportaciones
 
-Las copias de seguridad JSON y los CSV se generan localmente y se guardan donde tú elijas (Archivos, iCloud Drive, etc.). Tú eres responsable de su custodia y de las copias que compartas.
+Las copias de seguridad JSON, los CSV y la lectura de extractos PDF/XLSX se generan localmente y se guardan donde tú elijas (Archivos, iCloud Drive, etc.). Tú eres responsable de su custodia y de las copias que compartas.
 
 ## 5. Permisos
 

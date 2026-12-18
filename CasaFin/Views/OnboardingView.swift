@@ -28,7 +28,7 @@ struct OnboardingView: View {
                         SectionHeader(title: "Qué puedes hacer")
                         onboardingRow(icon: "building.columns.fill", tint: Color.accentGreen, title: "Cuentas multidivisa", detail: "Bancos, crédito y broker en ES, CL, VE y US.")
                         onboardingRow(icon: "chart.pie.fill", tint: Color.accentBlue, title: "Reparto proporcional", detail: "Calcula la parte de cada persona según su sueldo.")
-                        onboardingRow(icon: "square.and.arrow.down.fill", tint: Color.warn, title: "Importa movimientos CSV", detail: "Vista previa, categorías y detección de duplicados.")
+                        onboardingRow(icon: "square.and.arrow.down.fill", tint: Color.warn, title: "Importa extractos CSV, PDF o XLSX", detail: "Vista previa, categorías, duplicados y ajuste de saldo.")
                         onboardingRow(icon: "bag.fill", tint: Color.purple, title: "Simulador de compras", detail: "Cuotas y flujo de caja proyectado a 12 meses.")
                     }
                     .appCard()

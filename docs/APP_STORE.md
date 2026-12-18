@@ -87,7 +87,7 @@
 
 ## 7. Pendiente recomendado antes de submit (no bloquea compilar)
 
-- [ ] Importación PDF/XLSX con perfiles por banco (hoy CSV/TSV).
+- [ ] Perfiles específicos por banco para PDF/XLSX (la importación genérica CSV/PDF/XLSX ya está implementada).
 - [ ] Sincronización iCloud/CloudKit opcional.
 - [ ] Bloqueo con Face ID (opcional).
 - [ ] Capturas finales y textos legales publicados con URL real.

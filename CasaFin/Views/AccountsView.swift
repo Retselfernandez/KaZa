@@ -48,6 +48,11 @@ struct AccountsView: View {
                 .padding(.bottom, 28)
             }
             .background(Color.appBackground.ignoresSafeArea())
+            .overlay {
+                if viewModel.importLoading {
+                    ImportLoadingOverlay()
+                }
+            }
             .navigationTitle("Cuentas")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -56,7 +61,7 @@ struct AccountsView: View {
                         Button {
                             showFileImporter = true
                         } label: {
-                            Label("Importar movimientos (CSV)", systemImage: "square.and.arrow.down")
+                            Label("Importar movimientos (CSV, PDF, XLSX)", systemImage: "square.and.arrow.down")
                         }
                         Button {
                             viewModel.prepareAccountsExport(accounts: accounts, positions: positions, rates: rates)
@@ -101,13 +106,15 @@ struct AccountsView: View {
             }
             .fileImporter(
                 isPresented: $showFileImporter,
-                allowedContentTypes: [.commaSeparatedText, .plainText, .tabSeparatedText],
+                allowedContentTypes: StatementImportService.allowedContentTypes,
                 allowsMultipleSelection: false
             ) { result in
                 switch result {
                 case .success(let urls):
                     if let url = urls.first {
-                        viewModel.loadImportFile(url: url, accounts: accounts, existingTransactions: transactions)
+                        Task {
+                            await viewModel.loadImportFile(url: url, accounts: accounts, existingTransactions: transactions)
+                        }
                     }
                 case .failure(let error):
                     viewModel.alertMessage = error.localizedDescription

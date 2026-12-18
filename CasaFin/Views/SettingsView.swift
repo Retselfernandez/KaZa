@@ -151,7 +151,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Datos y copia de seguridad")
                 } footer: {
-                    Text("KaZa no pide credenciales bancarias. Los extractos CSV se procesan en el propio iPhone. Exporta una copia periódicamente para no perder tus datos si cambias de dispositivo.")
+                    Text("KaZa no pide credenciales bancarias. Los extractos CSV, PDF y Excel se procesan en el propio iPhone. Exporta una copia periódicamente para no perder tus datos si cambias de dispositivo.")
                 }
             }
             .listStyle(.insetGrouped)

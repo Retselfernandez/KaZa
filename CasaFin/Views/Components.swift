@@ -37,6 +37,27 @@ struct KaZaBrandHeader: View {
     }
 }
 
+struct ImportLoadingOverlay: View {
+    var body: some View {
+        VStack(spacing: 10) {
+            ProgressView()
+                .controlSize(.large)
+                .tint(Color.accentGreen)
+            Text("Procesando extracto…")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.ink)
+            Text("PDF, Excel o CSV")
+                .font(.caption2)
+                .foregroundStyle(Color.muted)
+        }
+        .padding(22)
+        .background(.ultraThinMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.line, lineWidth: 1))
+        .shadow(color: Color.black.opacity(0.12), radius: 16, y: 6)
+    }
+}
+
 struct SectionHeader: View {
     let title: String
     var trailing: String? = nil
